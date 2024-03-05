@@ -1,1 +1,1 @@
-# android-jetpack-structure
+# android-project-structure

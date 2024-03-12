@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import co.touchlab.kermit.Logger
@@ -21,11 +23,17 @@ fun AppScaffold(
     modifier: Modifier = Modifier,
     topAppBar: @Composable (() -> Unit)? = null,
     navBarData: AppNavBarData? = null,
+    scrollBehavior: TopAppBarScrollBehavior? = TopAppBarDefaults.pinnedScrollBehavior(), //set scrollbar behaviour based on your requirement.
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
         topBar = {
-            topAppBar?.let { TopAppBar(title = it) }
+            topAppBar?.let {
+                TopAppBar(
+                    title = it,
+                    scrollBehavior = scrollBehavior
+                )
+            }
         },
         modifier = modifier,
         bottomBar = navBarData?.bottomBar() ?: {}
@@ -50,6 +58,7 @@ private fun AppScaffoldContentWrapper(
                     navBarData.bottomBar().invoke()
                 }
             }
+
             else -> {
                 // Content
                 Logger.e("AppScaffoldContentWrapper - Else called")

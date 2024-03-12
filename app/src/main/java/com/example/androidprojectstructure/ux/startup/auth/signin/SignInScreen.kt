@@ -8,11 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +41,7 @@ import com.example.androidprojectstructure.ui.compose.common.ScreenTitleText
 import com.example.androidprojectstructure.ui.networkresult.NetworkResultHandler
 
 
+@ExperimentalMaterial3Api
 @Composable
 fun SignInScreen(
     navController: NavController,
@@ -51,7 +54,8 @@ fun SignInScreen(
                 titleText = "User SignIn",
                 titleTextAlign = TextAlign.Center
             )
-        }
+        },
+        scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     ) {
         val apiResultFlow by uiState.apiResultFlow.collectAsStateWithLifecycle()
         apiResultFlow?.let {

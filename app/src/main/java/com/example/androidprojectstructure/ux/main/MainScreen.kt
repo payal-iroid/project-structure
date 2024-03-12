@@ -1,16 +1,12 @@
 package com.example.androidprojectstructure.ux.main
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import co.touchlab.kermit.Logger
 import com.example.androidprojectstructure.navigation.HandleNavBarNavigation
 import com.example.androidprojectstructure.navigation.graph.AppMainGraph
 import com.example.androidprojectstructure.navigation.scaffold.AppNavBarData
@@ -18,11 +14,8 @@ import com.example.androidprojectstructure.navigation.scaffold.AppNavBarType
 import com.example.androidprojectstructure.navigation.scaffold.AppScaffold
 import com.example.androidprojectstructure.utils.ext.requireActivity
 import com.example.androidprojectstructure.ux.main.bottombar.AppNavigationBar
-import com.example.androidprojectstructure.ux.main.bottombar.NavBarItem
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
+@ExperimentalMaterial3Api
 @Composable
 fun MainScreen(
     viewModel: MainViewModel = hiltViewModel(LocalContext.current.requireActivity())

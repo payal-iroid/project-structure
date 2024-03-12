@@ -43,4 +43,29 @@ class ApiRepositoryImpl @Inject constructor(
     }.onStart { emit(NetworkResult.Loading()) }.flowOn(Dispatchers.IO).catch { cause ->
         emit(NetworkResult.Error(cause.message))
     }
+
+    override fun doLogout(): Flow<NetworkResult<ApiResponse<Any>>> = flow {
+        try {
+            val response = apiServices.doLogOut()
+
+            if (response.isSuccessful && response.body() != null) {
+                emit(NetworkResult.Success(response.body()!!))
+            } else {
+                emit(NetworkResult.Error(response.errorBody().extractError()))
+            }
+
+        } catch (e: IOException) {
+            // IOException for network failures.
+            emit(NetworkResult.Error(e.message))
+        } catch (e: HttpException) {
+            // HttpException for any non-2xx HTTP status codes.
+            if (e.code() == 401) {
+                emit(NetworkResult.UnAuthenticated(e.message))
+            } else {
+                emit(NetworkResult.Error(e.message))
+            }
+        }
+    }.onStart { emit(NetworkResult.Loading()) }.flowOn(Dispatchers.IO).catch { cause ->
+        emit(NetworkResult.Error(cause.message))
+    }
 }

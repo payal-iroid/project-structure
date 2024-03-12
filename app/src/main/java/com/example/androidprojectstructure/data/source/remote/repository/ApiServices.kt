@@ -15,4 +15,7 @@ interface ApiServices {
      suspend fun doSignIn(
         @Body signInRequest: SignInRequest
     ): Response<ApiResponse<UserAuthResponseData>>
+
+     @POST(EndPoints.Auth.LOG_OUT)
+     suspend fun doLogOut(): Response<ApiResponse<Any>>
 }

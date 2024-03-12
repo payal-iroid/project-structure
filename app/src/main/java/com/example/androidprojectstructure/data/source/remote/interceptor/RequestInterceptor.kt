@@ -6,6 +6,7 @@ import com.example.androidprojectstructure.utils.AppUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
 import javax.inject.Inject
@@ -22,7 +23,7 @@ class RequestInterceptor
 
 
         try {
-            CoroutineScope(Dispatchers.IO).launch {
+            runBlocking{
                 val token = appPreferenceDataStore.getUserAuthData()?.access_token ?: ""
                 val tokenStoreTime = appPreferenceDataStore.getAccessTokenStoreTime() ?: 0L
 

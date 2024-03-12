@@ -9,5 +9,6 @@ object EndPoints {
 
     object Auth {
         const val SIGN_IN: String = "login"
+        const val LOG_OUT: String = "logout"
     }
 }

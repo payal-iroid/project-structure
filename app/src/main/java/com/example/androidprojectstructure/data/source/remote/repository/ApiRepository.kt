@@ -8,4 +8,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface ApiRepository {
     fun doLogin(signInRequest: SignInRequest): Flow<NetworkResult<ApiResponse<UserAuthResponseData>>>
+
+    fun doLogout(): Flow<NetworkResult<ApiResponse<Any>>>
 }

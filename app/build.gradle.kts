@@ -1,3 +1,7 @@
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.TimeZone
+
 plugins {
     kotlin("kapt")
     id("dagger.hilt.android.plugin")
@@ -20,6 +24,8 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+
+        setProperty("archivesBaseName", "app_" + formatDateWithOrdinal(Date()))
     }
 
     buildTypes {
@@ -59,6 +65,31 @@ android {
     }
 }
 
+fun formatDateWithOrdinal(date: Date): String {
+    val daySuffix = getDaySuffix(date)
+    val formattedDate = SimpleDateFormat("d'$daySuffix'MMMMyyyy").apply {
+        timeZone = TimeZone.getDefault()
+    }.format(date)
+    return formattedDate
+}
+
+fun getDaySuffix(date: Date): String {
+    val day = SimpleDateFormat("d").apply {
+        timeZone = TimeZone.getDefault()
+    }.format(date)
+
+    val dayInt = day.toInt()
+    var suffix = "th"
+
+    if (dayInt in 11..13) return suffix
+
+    val suffixMap = arrayOfNulls<String>(100) + arrayOf("nd", "st", "rd") + (4..20).map { "th" } + arrayOf("st", "nd", "rd") + (24..30).map { "th" } + arrayOf("st")
+
+    suffix = suffixMap[dayInt % 100] ?: "th"
+
+    return suffix
+}
+
 dependencies {
 
     implementation(libs.core.ktx)
@@ -69,6 +100,10 @@ dependencies {
     implementation(libs.ui.graphics)
     implementation(libs.ui.tooling.preview)
     implementation(libs.material3)
+    implementation(libs.material)
+    implementation(libs.androidx.exifinterface)
+    implementation(libs.androidx.paging.common.android)
+    implementation(libs.firebase.messaging.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.espresso.core)
@@ -85,7 +120,7 @@ dependencies {
     kapt(libs.google.hilt.compiler)
     kapt(libs.androidx.hilt.compiler)
     implementation(libs.google.hilt.library)
-//    implementation(libs.androidx.hilt.work)
+    //implementation(libs.androidx.hilt.work)
 
     //compose
     implementation(libs.compose.material3)
@@ -108,9 +143,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.savedstate)
     implementation(libs.androidx.lifecycle.runtime)
 
-    // Logging
-    implementation(libs.kermit)
+    //Timber
+    implementation(libs.timber)
 
     //coroutine
     implementation(libs.kotlin.coroutines.android)
+
 }

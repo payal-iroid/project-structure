@@ -16,11 +16,16 @@ import androidx.navigation.navDeepLink
 import com.example.androidprojectstructure.data.source.local.TestScreen
 import com.example.androidprojectstructure.navigation.Graph.MAIN
 import com.example.androidprojectstructure.utils.obj.Constants
+import com.example.androidprojectstructure.ux.feature.home.DetailScreen
+import com.example.androidprojectstructure.ux.feature.home.DetailViewModel
+import com.example.androidprojectstructure.ux.feature.home.HomeScreen
+import com.example.androidprojectstructure.ux.feature.home.HomeViewModel
 
 
 /**
  * @param PaddingValues used to give bottom bar padding
- * @param NavigateToAuth used for changing graph*/
+ * @param NavigateToAuth used for changing graph
+ * */
 @Composable
 fun MainNavGraph(
     navController: NavHostController,
@@ -32,54 +37,63 @@ fun MainNavGraph(
     NavHost(
         navController = navController,
         route = MAIN,
+        modifier = modifier,
         startDestination = MainScreen.Home.route,
     ) {
 
         composable(
             route = MainScreen.Home.route,
         ) {
-            TestScreen("Home Screen") {
-                navController.navigate(MainScreen.MyGame.route)
+
+            val viewModel = hiltViewModel<HomeViewModel>()
+
+            HomeScreen(viewModel = viewModel, parentPadding = paddingValues) {
+                navController.navigate(MainScreen.Home.DetailScreen.route + "/$it")
             }
+
+        }
+
+        composable(
+            route = MainScreen.Home.DetailScreen.routeWithArgs,
+            arguments = listOf(
+                navArgument(MainScreen.Home.DetailScreen.args) { type = NavType.StringType },
+            )
+        ) {
+
+            val viewModel = hiltViewModel<DetailViewModel>()
+            DetailScreen(viewModel = viewModel) {
+                navController.popBackStack()
+            }
+
         }
 
         composable(
             route = MainScreen.MyGame.route,
             deepLinks = listOf(navDeepLink { uriPattern = "${Constants.APP_URI}/${MainScreen.MyGame.route}" })
         ) {
-            TestScreen("Log Out") {
-                navigateToAuth()
+
+            TestScreen("My Game") {
+
             }
+
         }
 
         composable(route = MainScreen.Create.route) {
+            TestScreen("Create Screen") {
 
+            }
         }
 
         composable(route = MainScreen.Notification.route) {
+            TestScreen("Notification Screen") {
 
+            }
         }
 
         composable(route = MainScreen.Setting.route) {
-
-        }
-
-        composable(route = SettingScreen.EditProfile.route) {
-
-        }
-
-        composable(route = SettingScreen.HomeCourts.route) {
-
-        }
-
-        composable(
-            route = SettingScreen.HomeCourts.HomeCourtPlayerListScreen.routeWithArgs,
-            arguments = listOf(
-                navArgument(SettingScreen.HomeCourts.HomeCourtPlayerListScreen.courtId) { type = NavType.IntType },
-                navArgument(SettingScreen.HomeCourts.HomeCourtPlayerListScreen.courtName) { type = NavType.StringType },
-            )
-        ) {
-
+            TestScreen("Log Out") {
+                navigateToAuth()
+            }
         }
 
     }

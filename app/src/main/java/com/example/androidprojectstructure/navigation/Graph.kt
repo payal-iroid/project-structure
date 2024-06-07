@@ -22,14 +22,20 @@ sealed class MainScreen(
     val selectedIcon: Int
 ) {
 
-    data object Home : MainScreen(route = "home", title = "Home", unSelectedIcon = drawable.ic_launcher_background, selectedIcon = drawable.ic_selected_home)
-    data object MyGame : MainScreen(route = "my_game", title = "My Games", unSelectedIcon = drawable.ic_selected_home, selectedIcon = drawable.ic_selected_home) {
+    data object Home : MainScreen(route = "home", title = "Home", unSelectedIcon = drawable.ic_un_selected_home, selectedIcon = drawable.ic_selected_home) {
+        object DetailScreen : MainScreen(route = "detail", title = "Detail Screen", 0, 0) {
+            const val args = "nameArgs"
+            val routeWithArgs = "$route/{$args}"
+        }
+    }
+
+    data object MyGame : MainScreen(route = "my_game", title = "My Games", unSelectedIcon = drawable.ic_un_selected_calendar, selectedIcon = drawable.ic_selected_calendar) {
         data object Chat : MainScreen(route = "message", title = "Group Chat", 0, 0)
     }
 
-    data object Create : MainScreen(route = "create", "Create", unSelectedIcon = drawable.ic_launcher_background, selectedIcon = drawable.ic_launcher_background)
-    data object Notification : MainScreen(route = "notification", title = "Notification", unSelectedIcon = drawable.ic_launcher_background, selectedIcon = drawable.ic_launcher_background)
-    data object Setting : MainScreen(route = "setting", title = "Setting", unSelectedIcon = drawable.ic_launcher_background, selectedIcon = drawable.ic_selected_setting)
+    data object Create : MainScreen(route = "create", "Create", unSelectedIcon = drawable.pw_hide, selectedIcon = drawable.pw_visible)
+    data object Notification : MainScreen(route = "notification", title = "Notification", unSelectedIcon = drawable.ic_un_selected_notification, selectedIcon = drawable.ic_selected_notification)
+    data object Setting : MainScreen(route = "setting", title = "Setting", unSelectedIcon = drawable.ic_un_selected_setting, selectedIcon = drawable.ic_selected_setting)
 
 }
 
@@ -43,6 +49,7 @@ sealed class SettingScreen(val route: String, val title: String? = null) {
         }
     }
 }
+
 
 object Graph {
     const val ROOT = "root"

@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.androidprojectstructure.navigation.Graph.AUTH
 import com.example.androidprojectstructure.navigation.Graph.MAIN
 import com.example.androidprojectstructure.navigation.Graph.ROOT
+import com.example.androidprojectstructure.ui.theme.AndroidProjectStructureTheme
 import com.example.androidprojectstructure.ux.feature.main.MainScreen
 import com.example.androidprojectstructure.ux.startup.LandingScreen
 import kotlinx.coroutines.delay
@@ -53,12 +54,13 @@ fun ExampleNavHost(
         composable(
             route = MAIN,
         ) {
-
             /**
              * In this our main graph will be placed including Bottom Bar if there !
              * */
-            MainScreen {
-                navigateToAuth(navController)
+            AndroidProjectStructureTheme {
+                MainScreen {
+                    navigateToAuth(navController)
+                }
             }
         }
 

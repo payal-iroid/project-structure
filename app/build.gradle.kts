@@ -33,14 +33,15 @@ android {
             isMinifyEnabled = false
             isDebuggable = false
             buildConfigField("boolean", "EnableAnim", "true")
-            buildConfigField("String", "BASE_URL", "\"https://demo.iroidsolutions.com/gap-app/public/api/v1/\"") //please put your respective base url
+//            buildConfigField("String", "BASE_URL", "\"https://demo.iroidsolutions.com/gap-app/public/api/v1/\"") //please put your respective base url
+            buildConfigField("String", "BASE_URL", "\"https://demo.iroidsolutions.com/game-on-app/public/api/v1/\"") //please put your respective base url
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
 
         debug {
             isDebuggable = true
             buildConfigField("boolean", "EnableAnim", "true")
-            buildConfigField("String", "BASE_URL", "\"https://demo.iroidsolutions.com/gap-app/public/api/v1/\"") //please put your respective base url
+            buildConfigField("String", "BASE_URL", "\"https://demo.iroidsolutions.com/game-on-app/public/api/v1/\"") //please put your respective base url
         }
     }
 
@@ -104,6 +105,7 @@ dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.paging.common.android)
     implementation(libs.firebase.messaging.ktx)
+    implementation(libs.androidx.paging.compose.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.espresso.core)

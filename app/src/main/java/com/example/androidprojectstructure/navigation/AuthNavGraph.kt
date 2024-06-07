@@ -9,6 +9,7 @@ import androidx.navigation.navigation
 import com.example.androidprojectstructure.data.source.local.TestScreen
 import com.example.androidprojectstructure.navigation.Graph.AUTH
 import com.example.androidprojectstructure.navigation.Graph.MAIN
+import com.example.androidprojectstructure.ui.theme.AndroidProjectStructureTheme
 import com.example.androidprojectstructure.ux.startup.auth.login.LoginScreen
 import com.example.androidprojectstructure.ux.startup.auth.login.LoginViewModel
 
@@ -24,9 +25,10 @@ fun NavGraphBuilder.authNavGraph(navController: NavHostController) {
         ) {
 
             val viewModel = hiltViewModel<LoginViewModel>()
-
-            LoginScreen(viewModel = viewModel) {
-                navigateToMain(navController)
+            AndroidProjectStructureTheme {
+                LoginScreen(viewModel = viewModel) {
+                    navigateToMain(navController)
+                }
             }
 
         }

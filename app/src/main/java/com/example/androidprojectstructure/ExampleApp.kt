@@ -6,14 +6,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.androidprojectstructure.navigation.ExampleNavHost
-import com.example.androidprojectstructure.ui.theme.AndroidProjectStructureTheme
+import com.example.androidprojectstructure.ui.theme.SplashTheme
 
 @Composable
 fun ExampleApp(
     startDestination: String,
     modifier: Modifier = Modifier
 ) {
-    AndroidProjectStructureTheme {
+    SplashTheme {
         Surface(
             modifier = modifier
                 .fillMaxSize(),

@@ -8,10 +8,15 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
+import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.AlphaAnimation
+import android.view.animation.AnimationSet
 import android.webkit.MimeTypeMap
 import androidx.exifinterface.media.ExifInterface
+import com.example.androidprojectstructure.activity.MainActivity
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -149,6 +154,36 @@ object AppUtils {
         val locked = keyguardManager != null && keyguardManager.isKeyguardLocked
         val interactive = powerManager != null && powerManager.isInteractive
         return locked || !interactive
+    }
+
+
+
+
+    /**
+     * It's used for setting fade animation for fade screen.
+     * */
+    fun MainActivity.setSplashAnimation() {
+        this.apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+
+                splashScreen.setOnExitAnimationListener { splashScreenView ->
+                    val fadeOut = AlphaAnimation(
+                        1f, 0f
+                    )
+
+                    fadeOut.interpolator = AccelerateInterpolator()
+                    fadeOut.duration = 200
+
+                    val animation = AnimationSet(false) //change to false
+                    animation.addAnimation(fadeOut)
+                    splashScreenView.animation = animation
+                    fadeOut.start()
+                    splashScreenView.remove()
+
+                }
+            }
+        }
+
     }
 
 

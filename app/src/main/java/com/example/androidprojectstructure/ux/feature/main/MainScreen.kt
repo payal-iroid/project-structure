@@ -6,6 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.androidprojectstructure.navigation.MainNavGraph
+import com.example.androidprojectstructure.navigation.MainScreen
+import com.example.androidprojectstructure.ux.feature.main.component.BottomNavBarComponent
 
 
 @Composable
@@ -19,9 +21,10 @@ fun MainScreen(
     Scaffold(
         modifier = modifier,
         bottomBar = {
-            /**
-             * Place your bottom bar composable here if your app have!
-             * */
+            BottomNavBarComponent(
+                navController = navController,
+                screens = screens
+            )
         },
     ) { paddingValue ->
 
@@ -36,7 +39,6 @@ fun MainScreen(
 }
 
 
-/*
 val screens = listOf(
     MainScreen.Home,
     MainScreen.MyGame,
@@ -44,7 +46,3 @@ val screens = listOf(
     MainScreen.Notification,
     MainScreen.Setting,
 )
-*/
-
-
-

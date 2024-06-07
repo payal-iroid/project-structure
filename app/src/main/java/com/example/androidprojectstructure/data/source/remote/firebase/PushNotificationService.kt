@@ -19,7 +19,6 @@ import com.example.androidprojectstructure.utils.alias.string
 import com.example.androidprojectstructure.utils.obj.AppUtils
 import com.example.androidprojectstructure.utils.obj.Constants
 import com.example.androidprojectstructure.utils.obj.Constants.APP_URI
-import com.gameon.mobile.app.utils.extractNumberFromStringPattern
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.CoroutineScope
@@ -54,8 +53,6 @@ class FireBaseMessageService : FirebaseMessagingService() {
             //apiService.pushFcmToken(data)
         }
     }
-
-
 
 
     /**

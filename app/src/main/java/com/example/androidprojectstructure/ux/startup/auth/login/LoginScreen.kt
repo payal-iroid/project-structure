@@ -49,6 +49,9 @@ fun LoginScreen(
             Toast.makeText(ctx, uiState.successMsg, Toast.LENGTH_SHORT).show()
             /*Here I have shown success message in Toast and then notified in ViewModel to set null value to successMsg*/
             viewModel.event(LoginUiEvent.ToastShown)
+        }
+
+        uiState.navigateToMain -> {
             navigateToMain()
         }
 

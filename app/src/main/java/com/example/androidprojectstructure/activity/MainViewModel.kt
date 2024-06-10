@@ -28,8 +28,8 @@ class MainViewModel @Inject constructor() : ViewModel() {
         job = viewModelScope.launch {
             val token = /*ExampleApplication.instance?.token ?: ""*/ ""
             Timber.d("token: $token")
-//            startDestination = if (token.isEmpty()) Graph.AUTH else Graph.MAIN
-            startDestination = if (token.isEmpty()) Graph.MAIN else Graph.MAIN
+            startDestination = if (token.isEmpty()) Graph.AUTH else Graph.MAIN
+//            startDestination = if (token.isEmpty()) Graph.MAIN else Graph.MAIN
         }
     }
 

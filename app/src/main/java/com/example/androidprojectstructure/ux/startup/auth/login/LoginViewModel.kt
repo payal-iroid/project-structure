@@ -56,7 +56,7 @@ class LoginViewModel @Inject constructor(
 
             LoginUiEvent.ToastShown -> {
                 _uiState.update { state ->
-                    state.copy(successMsg = null)
+                    state.copy(successMsg = null, navigateToMain = true)
                 }
             }
 

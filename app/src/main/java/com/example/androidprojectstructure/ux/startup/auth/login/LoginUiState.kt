@@ -9,6 +9,7 @@ data class LoginUiState(
     val isLoading: Boolean = false,
     val errorMsg: String? = null,
     val successMsg: String? = null,
+    val navigateToMain: Boolean = false
 )
 
 sealed interface LoginUiEvent {

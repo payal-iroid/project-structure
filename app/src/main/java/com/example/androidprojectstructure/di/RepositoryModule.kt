@@ -3,7 +3,7 @@ package com.example.androidprojectstructure.di
 
 import com.example.androidprojectstructure.data.source.remote.ApiService
 import com.example.androidprojectstructure.data.source.remote.repository.ApiRepositoryImpl
-import com.example.androidprojectstructure.domain.repository.ApiRepository
+import com.example.androidprojectstructure.data.source.remote.ApiRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

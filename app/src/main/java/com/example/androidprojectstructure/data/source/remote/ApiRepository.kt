@@ -1,4 +1,4 @@
-package com.example.androidprojectstructure.domain.repository
+package com.example.androidprojectstructure.data.source.remote
 
 import androidx.paging.PagingData
 import com.example.androidprojectstructure.domain.model.MatchList

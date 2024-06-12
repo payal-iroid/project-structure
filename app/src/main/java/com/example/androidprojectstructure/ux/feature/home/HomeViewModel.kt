@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.example.androidprojectstructure.domain.model.MatchList
-import com.example.androidprojectstructure.domain.repository.ApiRepository
+import com.example.androidprojectstructure.data.source.remote.ApiRepository
 import com.example.androidprojectstructure.utils.connection.NetworkMonitor
 import com.example.androidprojectstructure.utils.obj.Constants
 import dagger.hilt.android.lifecycle.HiltViewModel

@@ -6,7 +6,7 @@ import androidx.paging.PagingData
 import com.example.androidprojectstructure.data.source.pagger.MatchListPagingSource
 import com.example.androidprojectstructure.data.source.remote.ApiService
 import com.example.androidprojectstructure.domain.model.MatchList
-import com.example.androidprojectstructure.domain.repository.ApiRepository
+import com.example.androidprojectstructure.data.source.remote.ApiRepository
 import com.example.androidprojectstructure.utils.obj.Constants
 import com.example.androidprojectstructure.utils.obj.Constants.Network.CACHES_SIZE
 import com.example.androidprojectstructure.utils.obj.Constants.Network.PER_PAGE

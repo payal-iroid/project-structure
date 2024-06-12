@@ -24,7 +24,7 @@ class ApiRepositoryImpl @Inject constructor(
             val response = apiServices.doSignIn(signInRequest)
 
             if (response.isSuccessful && response.body() != null) {
-                emit(NetworkResult.Success(response.body()!!))
+                emit(NetworkResult.Success(response.body()))
             } else {
                 emit(NetworkResult.Error(response.errorBody().extractError()))
             }

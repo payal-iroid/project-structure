@@ -1,7 +1,5 @@
 package com.example.androidprojectstructure.ux.startup.auth.login
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.androidprojectstructure.data.source.remote.ApiService
@@ -27,6 +25,7 @@ class LoginViewModel @Inject constructor(
      * managing states for ui.
      * */
 
+    /*  we can use mutableStateOf() also to manage uiState  */
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 

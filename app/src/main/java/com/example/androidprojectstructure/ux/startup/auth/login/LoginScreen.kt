@@ -20,7 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.app.uistatemanagementdemo.ui.GameOnButtonComponent
+import com.app.uistatemanagementdemo.ui.ExampleButtonComponent
 import com.example.androidprojectstructure.ux.startup.auth.component.OutlineTextFieldComponent
 
 @Composable
@@ -117,7 +117,7 @@ private fun LoginScreenContent(
 
             Spacer(modifier = Modifier.padding(18.dp))
 
-            GameOnButtonComponent(text = "Login", isLoading = uiState.isLoading) {
+            ExampleButtonComponent(text = "Login", isLoading = uiState.isLoading) {
                 event(LoginUiEvent.Login)
             }
 

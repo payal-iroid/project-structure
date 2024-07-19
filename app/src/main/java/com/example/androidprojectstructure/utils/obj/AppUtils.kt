@@ -1,6 +1,7 @@
 package com.example.androidprojectstructure.utils.obj
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.KeyguardManager
 import android.content.ContentResolver
 import android.content.Context
@@ -16,7 +17,9 @@ import android.view.animation.AlphaAnimation
 import android.view.animation.AnimationSet
 import android.webkit.MimeTypeMap
 import androidx.exifinterface.media.ExifInterface
+import com.example.androidprojectstructure.R
 import com.example.androidprojectstructure.activity.MainActivity
+import org.aviran.cookiebar2.CookieBar
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -156,6 +159,16 @@ object AppUtils {
         return locked || !interactive
     }
 
+
+
+    fun showErrorMessage(context: Context, message: String) {
+        CookieBar.build(context as Activity)
+            .setTitle("Error")
+            .setMessage(message)
+            .setBackgroundColor(R.color.error_container_color)
+            .setCookiePosition(CookieBar.TOP)
+            .show()
+    }
 
 
 

@@ -151,4 +151,7 @@ dependencies {
     //coroutine
     implementation(libs.kotlin.coroutines.android)
 
+    // custom toast
+    implementation (libs.cookiebar2)
+
 }

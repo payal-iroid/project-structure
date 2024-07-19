@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.sp
 import com.example.androidprojectstructure.ui.theme.primaryGreen
 
 @Composable
-fun GameOnButtonComponent(
+fun ExampleButtonComponent(
     modifier: Modifier = Modifier,
     text: String,
     isLoading: Boolean = false,
